@@ -25,7 +25,7 @@ class BaseParser(ABC):
         raise NotImplementedError
 
     @staticmethod
-    def refine_date(text_to_refine: str) -> str | None:
+    def refine_date(text_to_refine: str | None) -> str | None:
         """
         Extract the first valid date from the content.
 
@@ -39,48 +39,52 @@ class BaseParser(ABC):
             YY/MM/DD
         """
 
-        date_pattern = (
-            r"\b(?:"
-            r"\d{4}-\d{2}-\d{2}|"
-            r"\d{2}/\d{2}/\d{4}|"
-            r"\d{2}-\d{2}-\d{4}|"
-            r"\d{4}/\d{2}/\d{2}|"
-            r"\d{2}/\d{2}/\d{2}|"
-            r"\d{2}-\d{2}-\d{2}"
-            r")\b"
-        )
+        if text_to_refine is not None:
 
-        for match in re.finditer(date_pattern, text_to_refine):
+            date_pattern = (
+                r"\b(?:"
+                r"\d{4}-\d{2}-\d{2}|"
+                r"\d{2}/\d{2}/\d{4}|"
+                r"\d{2}-\d{2}-\d{4}|"
+                r"\d{4}/\d{2}/\d{2}|"
+                r"\d{2}/\d{2}/\d{2}|"
+                r"\d{2}-\d{2}-\d{2}"
+                r")\b"
+            )
 
-            date_candidate = match.group()
+            for match in re.finditer(date_pattern, text_to_refine):
 
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_candidate):
-                date_formats = ["%Y-%m-%d"]
+                date_candidate = match.group()
 
-            elif re.fullmatch(r"\d{2}/\d{2}/\d{4}", date_candidate):
-                date_formats = ["%d/%m/%Y"]
+                if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_candidate):
+                    date_formats = ["%Y-%m-%d"]
 
-            elif re.fullmatch(r"\d{2}-\d{2}-\d{4}", date_candidate):
-                date_formats = ["%d-%m-%Y"]
+                elif re.fullmatch(r"\d{2}/\d{2}/\d{4}", date_candidate):
+                    date_formats = ["%d/%m/%Y"]
 
-            elif re.fullmatch(r"\d{4}/\d{2}/\d{2}", date_candidate):
-                date_formats = ["%Y/%m/%d"]
+                elif re.fullmatch(r"\d{2}-\d{2}-\d{4}", date_candidate):
+                    date_formats = ["%d-%m-%Y"]
 
-            elif re.fullmatch(r"\d{2}/\d{2}/\d{2}", date_candidate):
-                date_formats = ["%d/%m/%y", "%y/%m/%d"]
+                elif re.fullmatch(r"\d{4}/\d{2}/\d{2}", date_candidate):
+                    date_formats = ["%Y/%m/%d"]
 
-            elif re.fullmatch(r"\d{2}-\d{2}-\d{2}", date_candidate):
-                date_formats = ["%d-%m-%y"]
+                elif re.fullmatch(r"\d{2}/\d{2}/\d{2}", date_candidate):
+                    date_formats = ["%d/%m/%y", "%y/%m/%d"]
 
-            else:
-                continue
+                elif re.fullmatch(r"\d{2}-\d{2}-\d{2}", date_candidate):
+                    date_formats = ["%d-%m-%y"]
 
-            for date_format in date_formats:
-                try:
-                    datetime.strptime(date_candidate, date_format)
-                    return date_candidate
-
-                except ValueError:
+                else:
                     continue
+
+                for date_format in date_formats:
+                    try:
+                        datetime.strptime(date_candidate, date_format)
+                        return date_candidate
+
+                    except ValueError:
+                        continue
+
+                return None
 
         return None
