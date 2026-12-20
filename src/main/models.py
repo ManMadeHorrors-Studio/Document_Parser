@@ -9,7 +9,7 @@ class Document:
 
     source_path: str
     file_format: str
-    title: str
+    title: str | None
     content: str
     date: str | None = None
 
@@ -25,6 +25,9 @@ class Document:
         self.word_count = len(self.content.split())
 
         self.excerpt = self.truncate_text()
+
+        if self.title is None:
+            self.title = "Senza titolo"
 
 
     def truncate_text(self, limite: int = 200, max_extra: int = 20) -> str:
