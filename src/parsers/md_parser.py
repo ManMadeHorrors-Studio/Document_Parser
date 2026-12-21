@@ -56,6 +56,7 @@ class MdParser(BaseParser):
         title = self._extract_title(content, date)
 
         return Document(
+            index=None,
             source_path=str(file_path),
             file_format="md",
             title=title,

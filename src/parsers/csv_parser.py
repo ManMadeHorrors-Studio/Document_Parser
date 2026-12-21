@@ -133,6 +133,7 @@ class CsvParser(BaseParser):
         content = self._normalize_content(headers, data_rows)
 
         return Document(
+            index = None,
             source_path=str(file_path),
             file_format="csv",
             title=title,

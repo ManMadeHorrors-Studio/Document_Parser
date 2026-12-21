@@ -129,6 +129,9 @@ def parsing_start(
 
     documents.sort(key=lambda doc: document.source_path.lower())
 
+    for index, document in enumerate(documents):
+        document.index = str(index)
+
     _save_results(output_dir, documents, errors)
 
     print("\nParsing summary")

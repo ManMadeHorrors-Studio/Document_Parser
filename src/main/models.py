@@ -7,6 +7,7 @@ class Document:
     Represent a document with normalized content and metadata.
     """
 
+    index: str | None
     source_path: str
     file_format: str
     title: str | None

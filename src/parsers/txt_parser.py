@@ -57,6 +57,7 @@ class TxtParser(BaseParser):
 
 
         return Document(
+            index=None,
             source_path=str(file_path),
             file_format="txt",
             title=title,
