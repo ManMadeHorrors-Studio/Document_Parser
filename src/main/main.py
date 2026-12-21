@@ -14,12 +14,23 @@ from parsers.csv_parser import CsvParser
 from parsers.md_parser import MdParser
 from parsers.txt_parser import TxtParser
 
-PARSED_RESULT = "parsed_documents.json"
+PARSED_RESULT = "documents_knowledge.json"
+SCHEMA_VERSION = 1
 
 PARSER_REGISTRY = {
     ".txt": TxtParser,
     ".md": MdParser,
     ".csv": CsvParser
+}
+
+OUTPUT_DATA_SCHEME = {
+    "schema_version": "schema_version",
+    "summary": "summary",
+    "total_files": "total_files",
+    "processed": "processed",
+    "discarded": "discarded",
+    "documents": "documents",
+    "errors": "errors"
 }
 
 def _parse_file(
@@ -127,7 +138,7 @@ def parsing_start(
         else:
             documents.append(document)
 
-    documents.sort(key=lambda doc: document.source_path.lower())
+    documents.sort(key=lambda doc: doc.source_path.lower())
 
     for index, document in enumerate(documents):
         document.index = str(index)
@@ -161,16 +172,17 @@ def _save_results(
     """
 
     output_data = {
-        "summary": {
-            "total_files": len(documents) + len(errors),
-            "processed": len(documents),
-            "discarded": len(errors)
+        OUTPUT_DATA_SCHEME["schema_version"]: SCHEMA_VERSION,
+        OUTPUT_DATA_SCHEME["summary"]: {
+            OUTPUT_DATA_SCHEME["total_files"]: len(documents) + len(errors),
+            OUTPUT_DATA_SCHEME["processed"]: len(documents),
+            OUTPUT_DATA_SCHEME["discarded"]: len(errors)
         },
-        "documents": [
+        OUTPUT_DATA_SCHEME["documents"]: [
             asdict(document)
             for document in documents
         ],
-        "errors": errors
+        OUTPUT_DATA_SCHEME["errors"]: errors
     }
 
     output_file = output_dir / PARSED_RESULT
