@@ -8,7 +8,7 @@ from exceptions import (
     DocumentParsingError
 )
 
-from .main_parser import BaseParser
+from .base_parser import BaseParser
 
 
 class CsvParser(BaseParser):
