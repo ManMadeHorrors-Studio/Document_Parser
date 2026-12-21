@@ -1,4 +1,4 @@
-from main.main import parsing_start
+from main import parsing_start
 
 ARCHIVE_PATH = "../archive/"
 OUTPUT_PATH = "../output/"

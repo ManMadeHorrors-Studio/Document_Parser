@@ -6,7 +6,7 @@ import json
 
 from main.models import Document
 
-from exceptions.exceptions import (
+from exceptions import (
     KnowledgeBaseError,
     UnsupportedFormatError
 )
