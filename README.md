@@ -1,15 +1,6 @@
 # Document_Parser
 Python document parser
 
-
-NON COMMITTARE PER ORA
-
-comando da lanciare in win per installare le dipendenze: py -m pip install -r requirements.txt
-
-
-per aggiungere un nuovo parser mettere la sua classe e aggiungerla all'elenco PARSER_REGISTRY
-
-
 # Document Parser & Knowledge Base
 
 A Python-based document parsing and knowledge base system that processes documents in different formats, extracts and normalizes their content and metadata, and provides search, filtering and statistical analysis capabilities.
@@ -138,7 +129,7 @@ The parsing process is started by calling `parsing_start()` with the input and o
 ```python
 from pathlib import Path
 
-from main.main import parsing_start
+from main import parsing_start
 
 
 input_path = Path("archive")
