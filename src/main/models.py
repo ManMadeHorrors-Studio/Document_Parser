@@ -27,7 +27,7 @@ class Document:
         self.excerpt = self.truncate_text()
 
         if self.title is None:
-            self.title = "Senza titolo"
+            self.title = "Untitled"
 
 
     def truncate_text(self, limite: int = 200, max_extra: int = 20) -> str:
