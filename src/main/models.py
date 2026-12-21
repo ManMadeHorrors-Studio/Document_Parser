@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+UNTITLED_TITLE = "Untitled"
 
 @dataclass
 class Document:
@@ -28,7 +29,7 @@ class Document:
         self.excerpt = self.truncate_text()
 
         if self.title is None:
-            self.title = "Untitled"
+            self.title = UNTITLED_TITLE
 
 
     def truncate_text(self, limite: int = 200, max_extra: int = 20) -> str:

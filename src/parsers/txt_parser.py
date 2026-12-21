@@ -78,7 +78,7 @@ class TxtParser(BaseParser):
         return "\n".join(lines).strip()
 
     @staticmethod
-    def _extract_title(content: str, date: str | None) -> str:
+    def _extract_title(content: str, date: str | None) -> str | None:
         """
         Extract the first non-empty line as document title.
         """
@@ -87,5 +87,5 @@ class TxtParser(BaseParser):
             if line.strip() and (date is None or date not in line):
                 return line.split(".")[0]
 
-        return "Untitled"
+        return None
 
