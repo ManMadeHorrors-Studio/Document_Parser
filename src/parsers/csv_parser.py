@@ -2,8 +2,7 @@ import csv
 from pathlib import Path
 
 from main.models import Document
-from exceptions.exceptions import (
-    UnsupportedFormatError,
+from exceptions import (
     DocumentReadError,
     EmptyDocumentError,
     DocumentParsingError
@@ -28,18 +27,12 @@ class CsvParser(BaseParser):
             A normalized Document instance.
 
         Raises:
-            UnsupportedFormatError: If the file is not a CSV.
             DocumentReadError: If the file cannot be read.
             EmptyDocumentError: If the file is empty.
             DocumentParsingError: If the CSV structure is invalid.
         """
 
         file_path = Path(file_path)
-
-        if file_path.suffix.lower() != ".csv":
-            raise UnsupportedFormatError(
-                f"Unsupported file format: {file_path.suffix}"
-            )
 
         try:
             with file_path.open(

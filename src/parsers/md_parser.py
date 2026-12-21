@@ -2,8 +2,7 @@ import re
 from pathlib import Path
 
 from main.models import Document
-from exceptions.exceptions import (
-    UnsupportedFormatError,
+from exceptions import (
     DocumentReadError,
     EmptyDocumentError
 )
@@ -27,17 +26,11 @@ class MdParser(BaseParser):
             A normalized Document instance.
 
         Raises:
-            UnsupportedFormatError: If the file is not Markdown.
             DocumentReadError: If the file cannot be read.
             EmptyDocumentError: If the file has no usable content.
         """
 
         file_path = Path(file_path)
-
-        if file_path.suffix.lower() != ".md":
-            raise UnsupportedFormatError(
-                f"Unsupported file format: {file_path.suffix}"
-            )
 
         try:
             raw_content = file_path.read_text(encoding="utf-8-sig")

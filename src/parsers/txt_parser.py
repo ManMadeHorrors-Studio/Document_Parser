@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from main.models import Document
-from exceptions.exceptions import (
+from exceptions import (
     DocumentReadError,
     EmptyDocumentError
 )
@@ -26,7 +26,6 @@ class TxtParser(BaseParser):
             A normalized Document instance.
 
         Raises:
-            UnsupportedFormatError: If the file is not a TXT.
             DocumentReadError: If the file cannot be read.
             EmptyDocumentError: If the file has no usable content.
         """
